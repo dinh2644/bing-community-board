@@ -11,9 +11,8 @@ const Card = () => {
         <div className="card h-100">
           <img 
             src={club.image} 
-            className="card-img-top"
-            alt="Skyscrapers" 
-            style={{ height: "200px"}}
+            className="card-img-top club-logo"
+            alt={`${club.name} logo`}
             />
           <div className="card-body">
             <h5 className="card-title">{club.name}</h5>

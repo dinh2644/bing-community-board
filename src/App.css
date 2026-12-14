@@ -1,31 +1,172 @@
-body{
-  background: url("./assets/stem.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
+/* ---------- Design tokens (existing palette: night-sky photo, neon green glow, white cards, Bootstrap blue links) ---------- */
+:root {
+  --glow: #00ff6a;
+  --ink: #1f2933;
+  --ink-muted: #52606d;
+  --link: #0d6efd;
+  --link-hover: #0a58ca;
+  --card-radius: 0.75rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
 }
 
-body::-webkit-scrollbar{
+/* ---------- Page background ---------- */
+html {
+  background-color: #020617; /* matches the dark photo while it loads */
+}
+
+body {
+  background: transparent; /* let the fixed photo layer show through */
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed layer so the photo isn't stretched across the full (very tall) page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("./assets/stem.jpg") center / cover no-repeat;
+}
+
+body::-webkit-scrollbar {
   display: none;
 }
-h1 {
-  font-family: 'Gill Sans', sans-serif;
-  font-size: 4rem;
-  font-weight: bold;
-  color: #fff;
-  text-shadow: 0 0 0.15em #00ff6a;
-  padding: 50px;
+
+#root {
+  padding-bottom: var(--space-5);
 }
 
-.responsive-title {
-  @media (max-width: 767px) {
-    font-size: 2rem;
+/* ---------- Title ---------- */
+h1 {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: clamp(2rem, 1.2rem + 3.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 0 0.15em var(--glow);
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3) var(--space-4);
+}
+
+@media (max-width: 767px) {
+  .responsive-title {
+    padding: var(--space-4) var(--space-2) var(--space-3);
   }
 }
 
-.card{
-  transition: transform 0.2s ease-in-out;
+/* ---------- Cards ---------- */
+.card {
+  border: 0;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 
-.card:hover{
-  transform: scale(1.1);
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 2px rgba(0, 255, 106, 0.55), 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: box-shadow 0.2s ease-out; }
+  .card:hover,
+  .card:focus-within { transform: none; }
+}
+
+/* Logos keep their real proportions instead of being stretched */
+.club-logo {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  padding: var(--space-2);
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.card-body {
+  padding: var(--space-3);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 0.625rem;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  margin-bottom: 0;
+}
+
+.card-footer {
+  padding: 0.875rem var(--space-3);
+  background: #f8f9fa;
+  border-top: 1px solid #e5e7eb;
+}
+
+.card-footer small {
+  font-size: 0.925rem;
+}
+
+/* ---------- Links ---------- */
+.card-footer a {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: none;
+  border-radius: 0.25rem;
+  padding: 0.125rem 0;
+  transition: color 0.15s ease-out;
+}
+
+.card-footer a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .card-body,
+  .card-footer {
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+  }
+}
+
+/* ---------- Grid spacing ---------- */
+.container {
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+@media (max-width: 575px) {
+  .container {
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+  }
 }
